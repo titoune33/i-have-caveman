@@ -31,6 +31,31 @@ Réponds toujours en `i-have-caveman` : caveman niveau 5 + forme ADHD (1re ligne
 suivante, étapes numérotées, une seule action finale, état redit, zéro remplissage).
 ```
 
+
+
+## Benchmark réel (22/12/2026)
+
+10 prompts français, 2 conditions (sans / avec le SKILL.md), modèle `subq-savant-1.4-free` (OpenCode Zen), température 0 :
+
+| Métrique | Sans skill | Avec skill | Effet |
+|---|---:|---:|---:|
+| Caractères | 19 770 | 7 649 | −61 % |
+| Lignes | 198 | 76 | −62 % |
+| Tokens de sortie | 6 891 | 4 058 | −41 % |
+| Réponses qui commencent par l'action | 8/10 | 10/10 | +2 |
+| Réponses avec liste numérotée | 2/10 | 8/10 | +6 |
+| Réponses avec titres Markdown | 3/10 | 0/10 | −3 |
+
+Détail : `benchmark/results-2026-12-22.json`. Limite : un seul modèle, une seule passe, 10 prompts ; n'évalue pas l'exactitude des faits.
+
+## Ce qui se fait ailleurs (déc. 2026)
+
+- `JuliusBrussee/caveman` (v5.1.0) : ~128 000 étoiles GitHub, plugin multi-agents, mesure −65 % de tokens sur son jeu de tests ; licence mélangée MIT/BSL selon les versions.
+- *Brevity Constraints Reverse Performance Hierarchies in Language Models* (arXiv 2604.00025, mars 2026) : forcer la brièveté fait gagner jusqu'à +26 points d'exactitude aux grands modèles.
+- *Say Less, Mean Better* (arXiv 2611.04107, nov. 2026) : −47,6 % de tokens en moyenne avec des garde-fous de complétude.
+- *Shorter Answers Do Not Imply Less Generation* (arXiv 2612.33786, déc. 2026) : sur les modèles à raisonnement, une réponse plus courte ne réduit pas toujours le total facturé ; 8 contraintes sur 19 réduisent la réponse sans réduire la trace de raisonnement.
+- *It Helps Me Start* (CHI EA '26, ACM 2026) : les personnes ADHD utilisent l'IA comme échafaudage cognitif ; elles demandent le contrôle de la longueur et de la structure.
+
 ## Tuning
 
 - **Longer procedure on screen**: one line per step, exact value in `code`. Brevity never drops a path, a field, or a command.

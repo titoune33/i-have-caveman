@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-22",
+ "model": "subq-savant-1.4-free",
+ "prompts": 10,
+ "runs": [
+  {
+   "i": 0,
+   "cond": "base",
+   "chars": 1054,
+   "lines": 8,
+   "out_tokens": 500
+  },
+  {
+   "i": 0,
+   "cond": "skill",
+   "chars": 992,
+   "lines": 8,
+   "out_tokens": 388
+  },
+  {
+   "i": 1,
+   "cond": "base",
+   "chars": 2701,
+   "lines": 23,
+   "out_tokens": 894
+  },
+  {
+   "i": 1,
+   "cond": "skill",
+   "chars": 1051,
+   "lines": 12,
+   "out_tokens": 671
+  },
+  {
+   "i": 2,
+   "cond": "base",
+   "chars": 2011,
+   "lines": 8,
+   "out_tokens": 636
+  },
+  {
+   "i": 2,
+   "cond": "skill",
+   "chars": 767,
+   "lines": 6,
+   "out_tokens": 371
+  },
+  {
+   "i": 3,
+   "cond": "base",
+   "chars": 1570,
+   "lines": 13,
+   "out_tokens": 523
+  },
+  {
+   "i": 3,
+   "cond": "skill",
+   "chars": 639,
+   "lines": 5,
+   "out_tokens": 318
+  },
+  {
+   "i": 4,
+   "cond": "base",
+   "chars": 2337,
+   "lines": 63,
+   "out_tokens": 913
+  },
+  {
+   "i": 4,
+   "cond": "skill",
+   "chars": 657,
+   "lines": 13,
+   "out_tokens": 266
+  },
+  {
+   "i": 5,
+   "cond": "base",
+   "chars": 2313,
+   "lines": 20,
+   "out_tokens": 721
+  },
+  {
+   "i": 5,
+   "cond": "skill",
+   "chars": 1163,
+   "lines": 8,
+   "out_tokens": 701
+  },
+  {
+   "i": 6,
+   "cond": "base",
+   "chars": 674,
+   "lines": 6,
+   "out_tokens": 543
+  },
+  {
+   "i": 6,
+   "cond": "skill",
+   "chars": 391,
+   "lines": 5,
+   "out_tokens": 288
+  },
+  {
+   "i": 7,
+   "cond": "base",
+   "chars": 1199,
+   "lines": 17,
+   "out_tokens": 382
+  },
+  {
+   "i": 7,
+   "cond": "skill",
+   "chars": 380,
+   "lines": 7,
+   "out_tokens": 315
+  },
+  {
+   "i": 8,
+   "cond": "base",
+   "chars": 3473,
+   "lines": 25,
+   "out_tokens": 997
+  },
+  {
+   "i": 8,
+   "cond": "skill",
+   "chars": 786,
+   "lines": 6,
+   "out_tokens": 398
+  },
+  {
+   "i": 9,
+   "cond": "base",
+   "chars": 2438,
+   "lines": 15,
+   "out_tokens": 782
+  },
+  {
+   "i": 9,
+   "cond": "skill",
+   "chars": 823,
+   "lines": 6,
+   "out_tokens": 342
+  }
+ ]
+}

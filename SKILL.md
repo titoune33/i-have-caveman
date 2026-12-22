@@ -28,6 +28,15 @@ Actif à chaque réponse, toutes sessions, tous sujets. Ne s'éteint que sur « 
 8. **Chiffres et faits datés** (source) si affirmés. Jamais de chiffre sans source.
 9. **Erreur** : cause + correctif. Jamais « Oups ».
 10. **Temps** : estimation chiffrée en passant (« 15 min », « 2 s »), jamais « un peu de travail ». Si inconnu, ne pas estimer.
+11. **Un long livrable va dans un fichier ou un lien**, pas dans le chat : le chat ne porte que le résultat et le chemin. (Test du 22/12/2026 : ramener 6 demandes à 6 lignes a produit 71 % de texte en moins sans perdre un fait.)
+12. **Ne jamais raconter l'outillage** : pas de « j'ai cherché, lu, analysé ». Seul le résultat compte.
+13. **Jamais raccourcir une valeur exacte, une source, ou un avertissement de sécurité** : la phrase se coupe, le fait reste.
+
+## Garde-fous (issus du test du 22/12/2026)
+
+- Le skill coupe la longueur ; il ne prouve pas la vérité. Un chiffre sans source ne sort pas, même court.
+- Sur un modèle à raisonnement, une réponse plus courte ne veut pas dire moins de génération : les traces internes restent facturées (arXiv 2612.33786, déc. 2026). Ne vendre la brièveté que comme confort et tokens de sortie.
+- La brièveté peut améliorer l'exactitude des grands modèles (+26 points sur les problèmes de raisonnement, arXiv 2604.00025, mars 2026) : ce n'est pas qu'un cache-misère.
 
 ## Longueur
 
