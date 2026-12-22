@@ -46,7 +46,20 @@ suivante, étapes numérotées, une seule action finale, état redit, zéro remp
 | Réponses avec liste numérotée | 2/10 | 8/10 | +6 |
 | Réponses avec titres Markdown | 3/10 | 0/10 | −3 |
 
-Détail : `benchmark/results-2026-12-22.json`. Limite : un seul modèle, une seule passe, 10 prompts ; n'évalue pas l'exactitude des faits.
+Détail : `benchmark/results-2026-12-22.json`.
+
+### Exactitude et raisonnement (même jour, même modèle)
+
+- 10 questions fermées (capitales, dates, calcul, faits stables), réponse notée automatiquement : **10/10 sans le skill, 10/10 avec le skill**. La brièveté n'a pas coûté une bonne réponse (`benchmark/qa_bench.py`).
+- Tokens de raisonnement mesurés séparément (champ `reasoning_tokens`) sur les 10 prompts : 3 726 sans le skill, 2 129 avec (−43 %) ; génération totale 11 145 → 4 324 (−61 %), visible 7 419 → 2 195 (−70 %) (`benchmark/reasoning_bench.py`).
+- Ce qui reste non testé : autres modèles, plusieurs passes, notation par un tiers.
+
+### Modifications issues de cette lecture
+
+- Règles 11-13 ajoutées (livrable en fichier, silence sur l'outillage, ne jamais raccourcir une valeur ou un avertissement).
+- Mode détail explicite (« détaille », « explique » : niveau 3 pour une réponse).
+- Exemples négatifs dans le skill (ce qu'il faut refuser de produire).
+- Version anglaise `SKILL.en.md`.
 
 ## Ce qui se fait ailleurs (déc. 2026)
 

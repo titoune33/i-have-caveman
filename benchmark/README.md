@@ -1,5 +1,22 @@
 # Benchmark — i-have-caveman
 
+## Exactitude (22/12/2026)
+
+`qa_bench.py` : 10 questions fermées, 2 conditions, réponse correcte comptée par correspondance de mots-clés.
+Résultat : **10/10 sans le skill, 10/10 avec**. Caractères 882 → 863, tokens de sortie 588 → 648 (les réponses du modèle sont déjà courtes sur ces questions).
+
+## Raisonnement invisible (22/12/2026)
+
+`reasoning_bench.py` relit les 10 prompts avec `usage.completion_tokens_details.reasoning_tokens`.
+
+| | Base | Skill | Effet |
+|---|---:|---:|---:|
+| Génération totale (tokens) | 11 145 | 4 324 | −61 % |
+| Dont raisonnement caché | 3 726 | 2 129 | −43 % |
+| Réponse visible | 7 419 | 2 195 | −70 % |
+
+Dans ce test, la brièveté coupe aussi la trace interne. Les travaux arXiv 2612.33786 montrent que le contraire arrive sur d'autres modèles : mesurer, ne pas généraliser.
+
 ## Run du 22/12/2026 (reproductible)
 
 Modèle `subq-savant-1.4-free` (OpenCode Zen) · 10 prompts français · température 0 · A = sans system prompt, B = SKILL.md.
