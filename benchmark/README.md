@@ -1,4 +1,18 @@
 # Benchmark — i-have-caveman
+## Run v2 — skill durci (compression dure), 22/12/2026
+
+Même modèle, mêmes 10 prompts, temperature 0.
+
+| Métrique | Base | Skill v2 | Delta |
+|---|---:|---:|---:|
+| Caractères | 20 618 | 7 021 | −66 % |
+| Lignes | 212 | 68 | −68 % |
+| Tokens de sortie | 8 409 | 4 324 | −49 % |
+| Commence par l'action | 7/10 | 10/10 | +3 |
+| Titres Markdown | 6/10 | 0/10 | −6 |
+
+Résultats par prompt : `results-2026-12-22-v2.json`. Le run v1 (anterior) donnait −61 % de caractères ; le skill durci fait un peu mieux malgré une base plus longue.
+
 
 ## Exactitude (22/12/2026)
 

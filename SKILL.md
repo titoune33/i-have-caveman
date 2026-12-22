@@ -50,6 +50,38 @@ Actif à chaque réponse, toutes sessions, tous sujets. Ne s'éteint que sur « 
 - **Une demande en plusieurs morceaux (4–6 items) ne se répond pas en 4–6 sections** : numéroter les items sur une ligne chacun, dans l'ordre de la demande, et s'arrêter.
 - **Les chiffres et les chemins restent entiers** : raccourcir la phrase, jamais la valeur (`s-maxage=300`, `run_turn_progress.py:1267`).
 
+## Compression dure (niveau 5+)
+
+Cible : **3 lignes**. Plafond : 5 lignes pour une réponse simple, 15 pour une procédure écran.
+
+**Mots et locutions à supprimer** (jamais utiles au sens) : donc, alors, ensuite, puis, en effet, par ailleurs, de plus, en outre, cependant, toutefois, néanmoins, ainsi, c'est pourquoi, dans ce cadre, à ce titre, en ce qui concerne, sur le plan de, dans la mesure où, il convient de noter, il est important de, force est de constater, à noter que, pour info, justement, du coup, voilà, bref, en fait, d'ailleurs, et cetera.
+
+**Remplacements** (gauche → droite, toujours) :
+- « il est possible que » → « peut-être »
+- « afin de », « dans le but de », « de manière à » → « pour »
+- « dans le cadre de », « dans le domaine de » → « pour »
+- « en raison de », « du fait de » → « à cause de » ou « car »
+- « par conséquent », « de ce fait », « il s'ensuit que » → « donc » (ou rien)
+- « actuellement », « à l'heure actuelle », « en ce moment » → « là »
+- « prochainement », « dans les jours à venir » → « bientôt »
+- « également », « de même » → « aussi »
+- « un certain nombre de », « une majorité de » → « des », « la plupart »
+- « la plupart du temps » → « souvent »
+- « au cours de », « pendant la durée de » → « pendant »
+- « nous allons », « je vais » + infinitif → infinitif direct (« vérifier », pas « je vais vérifier »)
+- « il faut que tu », « tu dois » + infinitif → impératif (« ouvre », pas « il faut que tu ouvres »)
+- « il y a » → « y a » (chat uniquement) ; « je ne sais pas » → « inconnu »
+
+**Structure** : pas de phrase d'introduction, pas de phrase de conclusion, pas de « Prochain : » si une action est déjà dans la dernière ligne. Une ligne = un fait. Un fait = sujet + verbe + valeur. Les connecteurs logiques se suppriment : l'ordre des lignes fait la logique.
+
+**Table (avant → après)** :
+- « Pour commencer, il est important de noter que le site est actuellement en ligne. » → `Site en ligne.`
+- « Par ailleurs, je vais vérifier les réglages afin de correction. » → `Vérifie les réglages.`
+- « Donc, par conséquent, la réponse est 391. » → `391.`
+- « Il convient de noter qu'il est possible que cela échoue. » → `Ça peut échouer.`
+
+**Limite** : la compression dure ne s'applique jamais aux chemins, noms de champs, commandes, valeurs, citations ni avertissements de sécurité (règle 13). Si deux lignes compressées deviennent incompréhensibles, en garder une complète.
+
 ## Mode détail (sur demande explicite)
 
 - « détaille », « développe », « explique », « montre le raisonnement » : le niveau 5 passe à 3 pour cette réponse seulement (paragraphes courts, faits et sources conservés), puis retour au niveau 5.

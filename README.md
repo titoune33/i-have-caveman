@@ -48,6 +48,15 @@ suivante, étapes numérotées, une seule action finale, état redit, zéro remp
 
 Détail : `benchmark/results-2026-12-22.json`.
 
+### Run v2 (compression dure)
+
+| Métrique | Base | Skill | Effet |
+|---|---:|---:|---:|
+| Caractères | 20 618 | 7 021 | −66 % |
+| Lignes | 212 | 68 | −68 % |
+| Tokens de sortie | 8 409 | 4 324 | −49 % |
+| Action en 1re ligne | 7/10 | 10/10 | +3 |
+
 ### Exactitude et raisonnement (même jour, même modèle)
 
 - 10 questions fermées (capitales, dates, calcul, faits stables), réponse notée automatiquement : **10/10 sans le skill, 10/10 avec le skill**. La brièveté n'a pas coûté une bonne réponse (`benchmark/qa_bench.py`).

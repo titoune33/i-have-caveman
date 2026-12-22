@@ -37,6 +37,31 @@ Active on every reply, every session, every topic. It turns off only on "stop ca
 - Target: 5 lines, 15 max for an on-screen procedure (one line per step, exact value in `code`).
 - Brevity never drops a useful datum: cutting a path or an exact field makes the reader fail.
 - Short cards/lines over walls of text. Bold on the keyword, `code` on commands.
+## Hard compression (level 5+)
+
+Target: **3 lines**. Ceiling: 5 lines for a simple answer, 15 for an on-screen procedure.
+
+**Words and phrases to delete** (never add meaning): however, moreover, furthermore, therefore, thus, additionally, in addition, consequently, nevertheless, nonetheless, indeed, notably, specifically, overall, ultimately, that said, it is worth noting, it should be noted, please note, basically, actually, really, just, simply, as well, also, in order to (use "to"), prior to (use "before"), subsequent to (use "after"), due to the fact that (use "because"), at this point in time (use "now"), in the event that (use "if"), utilize (use "use"), commence (use "start"), demonstrate (use "show"), facilitate (use "help"), provide (use "give"), approximately (use "about"), currently (use "now"), subsequently (use "then"), aforementioned (use "this").
+
+**Replacements** (left -> right, always):
+- "it is possible that" -> "maybe"
+- "in order to", "so as to" -> "to"
+- "because of the fact that" -> "because"
+- "a large number of", "a majority of" -> "most", "many"
+- "most of the time" -> "often"
+- "we are going to", "I am going to" + verb -> verb directly ("check", not "I am going to check")
+- "you need to", "you should" + verb -> imperative ("open", not "you need to open")
+- "I do not know" -> "unknown"
+
+**Structure**: no opening sentence, no closing sentence, no "Next:" if the last line is already the action. One line = one fact. A fact = subject + verb + value. Connectors are dropped: line order carries the logic.
+
+**Table (before -> after)**:
+- "First of all, it is important to note that the site is currently live." -> `Site live.`
+- "Furthermore, I am going to check the settings in order to fix it." -> `Check settings.`
+- "Therefore, consequently, the answer is 391." -> `391.`
+- "It should be noted that it is possible that this fails." -> `May fail.`
+
+**Limit**: hard compression never applies to paths, field names, commands, values, quotes or safety warnings (rule 13). If two compressed lines become unreadable, keep one full line.
 
 ## Detail mode (explicit request only)
 

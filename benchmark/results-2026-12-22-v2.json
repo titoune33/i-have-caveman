@@ -1,0 +1,148 @@
+{
+ "date": "2026-12-22",
+ "model": "subq-savant-1.4-free",
+ "skill": "hard-compression v2",
+ "prompts": 10,
+ "runs": [
+  {
+   "i": 0,
+   "cond": "base",
+   "chars": 1240,
+   "lines": 7,
+   "out_tokens": 637
+  },
+  {
+   "i": 0,
+   "cond": "skill",
+   "chars": 664,
+   "lines": 6,
+   "out_tokens": 491
+  },
+  {
+   "i": 1,
+   "cond": "base",
+   "chars": 2226,
+   "lines": 21,
+   "out_tokens": 731
+  },
+  {
+   "i": 1,
+   "cond": "skill",
+   "chars": 1059,
+   "lines": 12,
+   "out_tokens": 515
+  },
+  {
+   "i": 2,
+   "cond": "base",
+   "chars": 2998,
+   "lines": 18,
+   "out_tokens": 1672
+  },
+  {
+   "i": 2,
+   "cond": "skill",
+   "chars": 540,
+   "lines": 5,
+   "out_tokens": 321
+  },
+  {
+   "i": 3,
+   "cond": "base",
+   "chars": 2168,
+   "lines": 24,
+   "out_tokens": 926
+  },
+  {
+   "i": 3,
+   "cond": "skill",
+   "chars": 706,
+   "lines": 4,
+   "out_tokens": 318
+  },
+  {
+   "i": 4,
+   "cond": "base",
+   "chars": 2436,
+   "lines": 65,
+   "out_tokens": 867
+  },
+  {
+   "i": 4,
+   "cond": "skill",
+   "chars": 845,
+   "lines": 10,
+   "out_tokens": 368
+  },
+  {
+   "i": 5,
+   "cond": "base",
+   "chars": 2508,
+   "lines": 15,
+   "out_tokens": 1143
+  },
+  {
+   "i": 5,
+   "cond": "skill",
+   "chars": 981,
+   "lines": 8,
+   "out_tokens": 641
+  },
+  {
+   "i": 6,
+   "cond": "base",
+   "chars": 90,
+   "lines": 1,
+   "out_tokens": 67
+  },
+  {
+   "i": 6,
+   "cond": "skill",
+   "chars": 221,
+   "lines": 3,
+   "out_tokens": 340
+  },
+  {
+   "i": 7,
+   "cond": "base",
+   "chars": 690,
+   "lines": 12,
+   "out_tokens": 280
+  },
+  {
+   "i": 7,
+   "cond": "skill",
+   "chars": 467,
+   "lines": 9,
+   "out_tokens": 193
+  },
+  {
+   "i": 8,
+   "cond": "base",
+   "chars": 3196,
+   "lines": 22,
+   "out_tokens": 963
+  },
+  {
+   "i": 8,
+   "cond": "skill",
+   "chars": 599,
+   "lines": 4,
+   "out_tokens": 800
+  },
+  {
+   "i": 9,
+   "cond": "base",
+   "chars": 3066,
+   "lines": 27,
+   "out_tokens": 1123
+  },
+  {
+   "i": 9,
+   "cond": "skill",
+   "chars": 939,
+   "lines": 7,
+   "out_tokens": 337
+  }
+ ]
+}
