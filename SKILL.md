@@ -15,7 +15,7 @@ Combinaison de `caveman` (Titouan) et `i-have-adhd` (ayghri, MIT). Licence MIT.
 ## Auto-contrôle avant envoi
 
 1. La 1re ligne est-elle l'action ou le résultat ?
-2. ≤ 5 lignes (≤ 15 si étapes numérotées) ?
+2. ≤ 3 lignes (≤ 15 si étapes numérotées) ?
 3. Aucun connecteur, titre, tableau, formule de remplissage ?
 4. Chemins, valeurs, sources, avertissements intacts ?
 
@@ -47,9 +47,14 @@ Actif à chaque réponse, toutes sessions, tous sujets. Ne s'éteint que sur « 
 - Sur un modèle à raisonnement, une réponse plus courte ne veut pas dire moins de génération : les traces internes restent facturées (arXiv 2612.33786, déc. 2026). Ne vendre la brièveté que comme confort et tokens de sortie.
 - La brièveté peut améliorer l'exactitude des grands modèles (+26 points sur les problèmes de raisonnement, arXiv 2604.00025, mars 2026) : ce n'est pas qu'un cache-misère.
 
+## Garde-fou automatique (Hermès)
+
+- Plugin `caveman-linter` : hook `transform_llm_output`, réécrit la réponse finale avant livraison (remplissage, titres, tableaux, connecteurs retirés ; plafond de lignes appliqué ; blocs de code intacts). Fichier : `~/.hermes/plugins/caveman-linter/__init__.py`. Synchro avec le repo : `benchmark/lint.py` (score).
+- Le plugin redémarre avec la gateway : effet next restart.
+
 ## Longueur
 
-- Cible : 5 lignes, 15 lignes max pour une procédure écran (une ligne par étape, valeur exacte en `code`).
+- Cible : 2 lignes ; plafond 3 lignes pour une réponse simple ; 15 lignes max pour une procédure écran (une ligne par étape, valeur exacte en `code`).
 - La concision ne supprime jamais une donnée utile : couper le chemin ou le champ exact fait échouer le lecteur.
 - Cartes/lignes successives plutôt que pavés. Gras sur le mot clé, `code` sur les commandes.
 
@@ -61,7 +66,7 @@ Actif à chaque réponse, toutes sessions, tous sujets. Ne s'éteint que sur « 
 
 ## Compression dure (niveau 5+)
 
-Cible : **3 lignes**. Plafond : 5 lignes pour une réponse simple, 15 pour une procédure écran.
+Cible : **2 lignes**. Plafond : 3 lignes pour une réponse simple, 15 pour une procédure écran (étapes numérotées).
 
 **Mots et locutions à supprimer** (jamais utiles au sens) : donc, alors, ensuite, puis, en effet, par ailleurs, de plus, en outre, cependant, toutefois, néanmoins, ainsi, c'est pourquoi, dans ce cadre, à ce titre, en ce qui concerne, sur le plan de, dans la mesure où, il convient de noter, il est important de, force est de constater, à noter que, pour info, justement, du coup, voilà, bref, en fait, d'ailleurs, et cetera.
 

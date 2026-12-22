@@ -21,7 +21,7 @@ def lint(text, lang="fr"):
     v = []
     # plafond : 5 lignes, ou 15 si c'est une procédure numérotée
     is_proc = len(re.findall(r'(?m)^\s*\d+[.)]\s', t)) >= 2
-    cap = 15 if is_proc else 5
+    cap = 15 if is_proc else 3
     if len(lines) > cap:
         v.append(f"bloquant: {len(lines)} lignes (plafond {cap})")
     # bloquant : titre Markdown

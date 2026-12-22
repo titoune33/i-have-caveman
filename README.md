@@ -84,6 +84,10 @@ Mesure sur les 10 réponses du run v2 : **97/100 avec le skill, 52/100 sans** ; 
 - *Shorter Answers Do Not Imply Less Generation* (arXiv 2612.33786, déc. 2026) : sur les modèles à raisonnement, une réponse plus courte ne réduit pas toujours le total facturé ; 8 contraintes sur 19 réduisent la réponse sans réduire la trace de raisonnement.
 - *It Helps Me Start* (CHI EA '26, ACM 2026) : les personnes ADHD utilisent l'IA comme échafaudage cognitif ; elles demandent le contrôle de la longueur et de la structure.
 
+## Garde-fou automatique dans Hermes
+
+Plugin `caveman-linter` (`hermes-plugin/`) : hook `transform_llm_output`, réécrit la réponse finale avant livraison (remplissage, titres, tableaux, connecteurs supprimés ; cible 2 lignes, plafond 3 hors étapes numérotées ; blocs de code intacts). Installé dans `~/.hermes/plugins/caveman-linter/` et activé dans `config.yaml` ; redémarrage de gateway requis pour le charger.
+
 ## Tuning
 
 - **Longer procedure on screen**: one line per step, exact value in `code`. Brevity never drops a path, a field, or a command.

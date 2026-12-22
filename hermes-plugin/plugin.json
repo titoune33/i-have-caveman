@@ -1,0 +1,15 @@
+{
+ "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+ "name": "caveman-linter",
+ "version": "1.1.0",
+ "description": "Garde-fou agressif de style (i-have-caveman 5+) : réécrit la réponse finale avant livraison.",
+ "author": {
+  "name": "Titouan MARTY"
+ },
+ "license": "MIT",
+ "keywords": [
+  "style",
+  "caveman",
+  "output"
+ ]
+}
