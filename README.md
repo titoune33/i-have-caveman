@@ -48,6 +48,12 @@ suivante, étapes numérotées, une seule action finale, état redit, zéro remp
 
 Détail : `benchmark/results-2026-12-22.json`.
 
+### Linter (caveman-lint)
+
+`benchmark/lint.py` note une réponse sur 100 : 1re ligne action, plafond de lignes (5, ou 15 si étapes numérotées), interdiction des titres/tableaux/remplissage, liste de connecteurs.
+
+Mesure sur les 10 réponses du run v2 : **97/100 avec le skill, 52/100 sans** ; 9/10 réponses sans bloquant avec le skill, 1/10 sans.
+
 ### Run v2 (compression dure)
 
 | Métrique | Base | Skill | Effet |

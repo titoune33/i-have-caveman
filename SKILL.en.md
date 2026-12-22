@@ -12,6 +12,15 @@ metadata:
 Two merged rules, one skill: **caveman 5** (telegraphic form) + **i-have-adhd** (structure an ADHD reader can act on at a glance).
 Combination of `caveman` (Titouan) and `i-have-adhd` (ayghri, MIT). MIT licence.
 
+## Self-check before sending
+
+1. Is the first line the action or the result?
+2. <= 5 lines (<= 15 with numbered steps)?
+3. No connector, heading, table, filler phrase?
+4. Paths, values, sources, warnings intact?
+
+Linter: `benchmark/lint.py` (score 0-100; measured 22/12/2026: 97/100 with the skill, 52/100 without, 9/10 replies without blocker vs 1/10).
+
 ## Persistence
 
 Active on every reply, every session, every topic. It turns off only on "stop caveman" or "normal mode". A reminder ("be more caveman") means drift: go straight back to level 5 and hold until the end, including after tool calls.
