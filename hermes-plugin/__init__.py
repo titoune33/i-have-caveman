@@ -2,8 +2,8 @@
 
 Registre transform_llm_output : réécrit la réponse finale avant livraison.
 Applique : suppression du remplissage, des titres Markdown, des connecteurs,
-des tableaux transformés en lignes, plafond de lignes (5, ou 15 si étapes
-numérotées), sans toucher aux blocs de code.
+des amorces de récit d'outillage, des tableaux transformés en lignes, plafond
+de lignes (5, ou 15 si étapes numérotées), sans toucher aux blocs de code.
 """
 import re
 
@@ -13,6 +13,16 @@ FILLER_PATTERNS = [
     r"\bOups\b[^.!?\n]*[.!?]?", r"\bVoici\s+un\s+résumé[^.!?\n]*[.!?]?",
     r"\bVoici\s+ce\s+que[^.!?\n]*[.!?]?", r"\bPour\s+résumer[^.!?\n]*[:.][^\n]*",
     r"\bEn\s+résumé[^.!?\n]*[:.][^\n]*", r"\bJ['’]espère\s+que[^.!?\n]*[.!?]?",
+]
+TOOL_NARR_PATTERNS = [
+    re.compile(
+        r"^\s*J['’]ai\s+(?:cherché|vérifié|lu|analysé|consulté)[^:.,;\n]*[:.,;]\s*",
+        re.I,
+    ),
+    re.compile(
+        r"^\s*I\s+(?:searched|checked|read|analyzed)[^:.,;\n]*[:.,;]\s*",
+        re.I,
+    ),
 ]
 REPLACE = [
     (r"\bil est possible que\b", "peut-être"), (r"\bafin de\b", "pour"),
@@ -49,14 +59,16 @@ def _strip_tables(text):
     return "\n".join(out)
 
 
-def compress(text: str, cap_simple: int = 2, cap_proc: int = 15) -> str:
+def compress(text: str, cap_simple: int = 5, cap_proc: int = 15) -> str:
     if not text or not text.strip():
         return text
     # protéger les blocs de code
     blocks = []
+
     def _prot(m):
         blocks.append(m.group(0))
         return f"\u0000CODE{len(blocks)-1}\u0000"
+
     t = re.sub(r"```[\s\S]*?```", _prot, text)
     t = re.sub(r"`[^`\n]+`", _prot, t)
 
@@ -73,6 +85,8 @@ def compress(text: str, cap_simple: int = 2, cap_proc: int = 15) -> str:
             continue
         if re.match(r"^\s*([-*_]\s*){3,}$", s):    # séparateurs
             continue
+        for pat in TOOL_NARR_PATTERNS:
+            s = pat.sub("", s)
         s = LEAD_CONN.sub("", s)
         s = INLINE_CONN.sub("", s)
         s = re.sub(r"[ \t]{2,}", " ", s)

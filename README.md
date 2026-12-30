@@ -1,19 +1,18 @@
 # i-have-caveman
 
-One output-style skill = **caveman 5** (telegraphic brevity) × **i-have-adhd** (answers shaped so an ADHD brain can act on them).
+One output-style skill = **permanent always-on caveman 5** (telegraphic brevity) × **i-have-adhd** (actionable ADHD structure), with strict **anti-wall-of-text** limits (`<= 5 lines`, `<= 120 visible chars/line`, `<= 480 chars` total).
 
-Made for [Hermes Agent](https://hermes-agent.nousresearch.com/docs). Plain `SKILL.md`, works with any agent that reads skills.
+Made for [Hermes Agent](https://hermes-agent.nousresearch.com/docs) and OpenBot. Plain `SKILL.md`, works with any agent that reads skills or system rules.
 
 ## What it changes
 
-- First line is the next action or the result — never context, never a preamble.
-- Multi-step work is numbered, one bounded action per step.
-- Every turn restates state: *"Step 3/5 done: X. Left: Y."*
-- Exactly one concrete next action at the end (< 2 min).
-- One topic at a time; a second point becomes a separate question.
-- No filler, no summaries of what was just said, no unprompted alternatives.
-- Errors: cause + fix. Never "Oops".
-- Estimates only when they are numeric; no "a bit of work".
+- Always-on by default across sessions, after tool runs, and after context compaction (off only on `"stop caveman"` / `"mode normal"`).
+- First line is the verdict or next action — never context, never a preamble.
+- Hard anti-wall-of-text budget: `<= 5 lines` (`<= 15` for numbered screen procedures), `<= 120 visible chars/line` (excluding URLs/paths/`code`), `<= 480 chars` total. Long deliverables go to a file.
+- 0–3 short bullets max, then exactly one concrete next action (< 2 min).
+- Every turn restates state when multi-step: *"Step 3/5 done: X. Left: Y."*
+- Zero filler, zero Markdown headings/tables in chat, zero tool narration ("I searched/read/checked...").
+- Errors: cause + fix. Never "Oops". Numeric estimates only when known.
 
 ## Install
 
@@ -22,16 +21,42 @@ Hermes:
 git clone https://github.com/titoune33/i-have-caveman "$HOME/.hermes/skills/i-have-caveman"
 ```
 
-Any other agent (Claude Code, Codex, Cursor…): drop `SKILL.md` into your skills directory, or paste it as the system prompt of a subagent.
+Any other agent (OpenBot, Claude Code, Codex, OpenCode, Cursor…): drop `SKILL.md` (or `SKILL.en.md`) into your skills directory, or paste it as the system prompt of a subagent.
 
-Activate it in the Hermes system prompt (`~/.hermes/SOUL.md`):
+## Permanent mode (always-on)
+
+Dropping `SKILL.md` in `.agents/skills/` alone does **not** keep it permanent: agents lazy-load skills and drift back to long prose after tool chains or context compaction.
+Pin it permanently in the always-loaded instructions of your agent so it stays active from turn 1 until `"stop caveman"` / `"mode normal"`.
+
+### 1. `AGENTS.md` / `CLAUDE.md` (OpenBot, Claude Code, Codex, OpenCode, Cursor)
+
 ```markdown
-## Style de réponse — skill `i-have-caveman`
-Réponds toujours en `i-have-caveman` : caveman niveau 5 + forme ADHD (1re ligne = action
-suivante, étapes numérotées, une seule action finale, état redit, zéro remplissage).
+## Output style — `i-have-caveman` (permanent)
+- Always-on (including after tool runs and compaction) unless user says `stop caveman` / `mode normal`.
+- Line 1 = verdict or next action. Then 0–3 short bullets max, then 1 concrete action/question (< 2 min).
+- Hard anti-wall-of-text cap: `<= 5 lines`, `<= 120 visible chars/line` (excl. URLs/paths/`code`), `<= 480 chars` total.
+- Zero preamble, headings, tables, connectors, filler, or tool narration ("I checked/read/searched"). Long detail -> file + link.
+- Exceptions: on-screen procedure (`<= 15` numbered steps + `code`), one-shot `detail`/`détaille`, destructive action confirm.
 ```
 
+### 2. OpenBot (agent profile + essential memory)
 
+Add this short line to the agent profile description **and** save it as an `essential` memory so it survives new chats and compactions:
+
+```text
+Style permanent — i-have-caveman (caveman 5 + ADHD, github.com/titoune33/i-have-caveman): line 1 verdict/action, 0–3 short bullets (<= 120 chars/line, no hidden wall of text), 1 closing action (< 2 min), <= 5 lines / <= 480 chars. Zero preamble, connectors, headings, tables, filler, or tool narration. Long details -> file + link. Always on except "stop caveman" / "mode normal".
+```
+
+### 3. Hermes Agent (`~/.hermes/SOUL.md` + plugin `caveman-linter`)
+
+```markdown
+## Style de réponse — skill `i-have-caveman` (permanent)
+Actif en permanence sauf `stop caveman` / `mode normal` : caveman 5 + structure ADHD.
+Ligne 1 = verdict ou action, 0–3 puces courtes (`<= 120 car/ligne`), 1 action finale (`< 2 min`), `<= 5 lignes`.
+Zéro préambule, titre, tableau, connecteur, remplissage ni récit d'outillage. Détails longs -> fichier + lien.
+```
+
+Copy `hermes-plugin/` to `~/.hermes/plugins/caveman-linter/`, enable it in `config.yaml`, and restart the gateway (see below).
 
 ## Benchmark réel (22/12/2026)
 
@@ -50,9 +75,13 @@ Détail : `benchmark/results-2026-12-22.json`.
 
 ### Linter (caveman-lint)
 
-`benchmark/lint.py` note une réponse sur 100 : 1re ligne action, plafond de lignes (5, ou 15 si étapes numérotées), interdiction des titres/tableaux/remplissage, liste de connecteurs.
+`benchmark/lint.py` note une réponse sur 100 (FR ou EN via `--lang fr|en`, stdin ou fichier) :
+- Plafond de lignes : `5` max (`15` si procédure numérotée), configurable via `--max-lines`.
+- Anti-pavé caché : `<= 120` caractères visibles par ligne (`--max-line-chars`) et `<= 520` caractères visibles au total hors procédure (`--max-total-chars`), URLs/inline code exclus du compte.
+- Bloquants : titres Markdown (`#`), tableaux, remplissage, préambule en 1re ligne.
+- Warnings : connecteurs lourds, récit d'outillage (`j'ai cherché/vérifié/lu/analysé/consulté`, `i searched/checked/read/analyzed`).
 
-Mesure sur les 10 réponses du run v2 : **97/100 avec le skill, 52/100 sans** ; 9/10 réponses sans bloquant avec le skill, 1/10 sans.
+Mesure historique du 22/12/2026 sur les 10 réponses du run v2 (avec la v1 du linter) : **97/100 avec le skill, 52/100 sans** ; 9/10 réponses sans bloquant avec le skill, 1/10 sans.
 
 ### Run v2 (compression dure)
 
@@ -71,10 +100,11 @@ Mesure sur les 10 réponses du run v2 : **97/100 avec le skill, 52/100 sans** ; 
 
 ### Modifications issues de cette lecture
 
-- Règles 11-13 ajoutées (livrable en fichier, silence sur l'outillage, ne jamais raccourcir une valeur ou un avertissement).
-- Mode détail explicite (« détaille », « explique » : niveau 3 pour une réponse).
-- Exemples négatifs dans le skill (ce qu'il faut refuser de produire).
-- Version anglaise `SKILL.en.md`.
+- Règles 11-13 ajoutées (anti-pavé / livrable en fichier, zéro récit d'outillage, ne jamais raccourcir une valeur ou un avertissement).
+- Mode permanent documenté (ancrage `AGENTS.md` / `CLAUDE.md` / OpenBot / `SOUL.md`).
+- Plafond unifié `<= 5` lignes + garde-fou anti-pavé `<= 120` car visibles/ligne (`benchmark/lint.py` FR/EN).
+- Mode détail ponctuel (« détaille », « explique » : niveau 3 pour une seule réponse, retour auto niveau 5).
+- Version anglaise `SKILL.en.md` alignée en parité exacte.
 
 ## Ce qui se fait ailleurs (déc. 2026)
 
@@ -86,13 +116,13 @@ Mesure sur les 10 réponses du run v2 : **97/100 avec le skill, 52/100 sans** ; 
 
 ## Garde-fou automatique dans Hermes
 
-Plugin `caveman-linter` (`hermes-plugin/`) : hook `transform_llm_output`, réécrit la réponse finale avant livraison (remplissage, titres, tableaux, connecteurs supprimés ; cible 2 lignes, plafond 3 hors étapes numérotées ; blocs de code intacts). Installé dans `~/.hermes/plugins/caveman-linter/` et activé dans `config.yaml` ; redémarrage de gateway requis pour le charger.
+Plugin `caveman-linter` (`hermes-plugin/`, v1.2.0) : hook `transform_llm_output`, réécrit la réponse finale avant livraison (remplissage, titres, tableaux, connecteurs et amorces de récit d'outillage supprimés ; plafond `cap_simple=5` hors procédure `15` ; blocs de code intacts). Installé dans `~/.hermes/plugins/caveman-linter/` et activé dans `config.yaml` ; redémarrage de gateway requis pour le charger.
 
 ## Tuning
 
-- **Longer procedure on screen**: one line per step, exact value in `code`. Brevity never drops a path, a field, or a command.
+- **Longer procedure on screen**: one line per step (`<= 15`), exact value in `code`. Brevity never drops a path, a field, or a command.
 - **Destructive action, payment, shared system**: ask first, one sentence.
-- **Off**: "stop caveman" / "mode normal".
+- **Off**: `"stop caveman"` / `"mode normal"`.
 
 ## Credits
 
